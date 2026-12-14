@@ -1,0 +1,48 @@
+name: Verify workspace migration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  archive:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python tests/test_workspace.py
+  stack:
+    runs-on: ubuntu-latest
+    env:
+      AUTO_SYNC: "false"
+      ATLAS_SEMANTIC: "false"
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate profiles and initialize both volumes
+        run: |
+          docker compose --profile '*' config --quiet
+          docker compose --profile full up -d --build --wait --wait-timeout 180
+          curl --fail http://127.0.0.1:3210/api/health
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:3211/api/status | jq -e '.syncEnabled and .syncedAt and (.syncError == null)' >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:3211/api/status | jq -e '.syncedAt and (.syncError == null)'
+      - name: Copy both databases and rehearse a restore into new volumes
+        run: |
+          sudo install -d -m 700 -o 1000 -g 1000 backups
+          docker compose run --build --rm -T workspace backup /backups/check.zip
+          docker compose run --rm -T workspace verify /backups/check.zip
+          docker compose -p recovered run --build --rm -T workspace restore /backups/check.zip
+          docker compose -p recovered run --rm -T workspace backup /backups/after.zip
+          if docker compose -p recovered run --rm -T workspace restore /backups/check.zip; then
+            echo "Unsafe second restore succeeded"
+            exit 1
+          fi
+      - if: always()
+        run: |
+          docker compose -p recovered --profile tools down
+          docker compose --profile full down

@@ -1,0 +1,4 @@
+ctranslate2==4.9.3
+sentencepiece==0.2.3
+sacremoses==0.1.1
+subword-nmt==0.3.8

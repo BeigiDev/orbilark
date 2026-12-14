@@ -1,0 +1,29 @@
+# Find remote jobs across hiring regions
+
+Start with **Real Work From Anywhere and Himalayas** for geographically flexible roles, then look for openings in your country on Jobicy and employer career pages. The [FMHY remote jobs](https://fmhy.net/misc#remote-jobs) and [tech jobs](https://fmhy.net/misc#tech-jobs) directories point to both popular boards and smaller specialist feeds. The initial selection covers [ten board feeds](../server/boards.ts) and [22 employer boards](../server/employers.ts) through public interfaces. These sources cover multiple continents, with a bias toward technology employers and English-language listings. **Remote work and permission to work in a country are separate questions** ([Google job posting guidance](https://developers.google.com/search/docs/appearance/structured-data/job-posting)). Check the original listing before applying.
+
+## Worldwide searches can hide time zone limits
+
+On 13 December 2026, [Real Work From Anywhere](https://www.realworkfromanywhere.com/rss.xml) returned 122 postings in its [30-day feed](https://www.realworkfromanywhere.com/rss-feeds). Some titles named specific regions. A [Himalayas worldwide result](https://himalayas.app/jobs/api/search?worldwide=true&sort=recent) listed no country restrictions but required particular UTC offsets. [We Work Remotely](https://weworkremotely.com/remote-jobs.rss) included a US-only opening under a global region. Prefer specific restrictions over broad labels and retain the original wording for review.
+
+Use **WFH** to find remote work. Treat **WFA** and **WFE** as dashboard shortcuts for worldwide work. WFE lacks a consistent definition across these sources. Even an unrestricted location field cannot establish citizenship, visa or payroll eligibility ([Schema.org](https://schema.org/applicantLocationRequirements)). [GitLab](https://handbook.gitlab.com/handbook/people-group/employment-solutions/) documents hiring restrictions, while [Atlassian](https://www.atlassian.com/company/careers/teamanywhere) considers working rights, time zones and legal entities.
+
+## Smaller boards and direct feeds fill different gaps
+
+[Jobicy](https://jobicy.com/api/jobs?count=100) returned openings targeting Singapore, Brazil, Mexico, Italy, Japan and the UK. For specialized searches, [Python.org](https://www.python.org/jobs/feed/rss/) returned 20 listings without individual publication dates and [FOSS Jobs](https://www.fossjobs.net/rss/all/) returned ten, including nonprofit leadership positions. For European searches, 18 of 300 postings in the [Arbeitnow feed](https://www.arbeitnow.com/api/job-board-api) and four of 100 in its [UK feed](https://www.arbeitnow.co.uk/api/job-board-api) were marked remote. These are counts from a single check before deduplication and expiry checks.
+
+Direct feeds add roles from [CI&T](https://api.lever.co/v0/postings/ciandt?mode=json) in Brazil and Colombia, [JumpCloud](https://api.lever.co/v0/postings/jumpcloud?mode=json) in India and Mexico, and [Grafana Labs](https://boards-api.greenhouse.io/v1/boards/grafanalabs/jobs?content=true) in Spain and Sweden. [Canonical](https://boards-api.greenhouse.io/v1/boards/canonical/jobs?content=true) distinguishes EMEA from worldwide roles. The adapters use [Lever’s](https://github.com/lever/postings-api) workplace and country fields, exclude [Greenhouse](https://developers.greenhouse.io/job-board.html) prospect forms and read [Ashby’s](https://developers.ashbyhq.com/docs/public-job-posting-api) workplace type because its remote flag also covers hybrid jobs.
+
+## Keep the index private and preserve source links
+
+A job can leave a rolling feed while applications remain open. [Jobicy](https://jobicy.com/jobs-rss-feed) exposes seven days of recent openings in pages of up to 100. [Himalayas](https://himalayas.app/api) returns 20 results per page and uses an update timestamp. The dashboard samples recent results and a worldwide page. This limits requests but can miss older or fast-moving listings. Treat a disappearance from a successfully fetched full employer board as stronger evidence of closure.
+
+Credit the source and preserve application URLs. [Himalayas](https://himalayas.app/terms#api) requires unchanged application links and limits onward distribution. [Remote OK](https://remoteok.com/api) requires a followable source link and attribution. [Remotive](https://github.com/remotive-com/remote-jobs-api) delays jobs by 24 hours, advises at most four requests per day and restricts redistribution. [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) requests commercial arrangements for business use. Public or commercial deployment would require a separate terms review, including employer permissions and options such as [Ashby’s opt-in partner feed](https://developers.ashbyhq.com/docs/dedicated-partner-job-feeds).
+
+## Use social posts to discover employers
+
+Keep social credentials out of the default installation. [LinkedIn](https://www.linkedin.com/legal/user-agreement) restricts automated scraping. [Meta](https://about.fb.com/news/2022/07/actions-against-scraping-for-hire/) describes enforcement against unauthorized collection on Instagram and Facebook. [X recent search](https://docs.x.com/x-api/posts/search/introduction) covers seven days and requires [authenticated API access](https://docs.x.com/x-api/posts/search/quickstart/recent-search), with [redistribution rules](https://docs.x.com/developer-terms/policy). A useful future source is the [Hacker News job stories API](https://github.com/HackerNews/API). Follow each lead to the employer’s current career page before counting it as an open position.
+
+## Conclusion
+
+Measure the value of each additional source by how many unique openings match the applicant’s location, time zone and skills. Track how often the employer confirms those openings are still available. Those checks can reveal which regional or specialist feeds deserve more frequent updates.

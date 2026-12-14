@@ -1,0 +1,23 @@
+services:
+  atlas:
+    build:
+      context: .
+      args:
+        VITE_JOBS_URL: ${VITE_JOBS_URL:-}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${ATLAS_PORT:-3211}:3211"
+    environment:
+      - CHAT_BASE_URL
+      - CHAT_API_KEY
+      - CHAT_MODEL
+      - OLLAMA_URL
+      - OLLAMA_MODEL
+      - TAILSCALE_IP
+      - ATLAS_HOSTNAME
+      - ATLAS_SEMANTIC
+    volumes:
+      - atlas-data:/app/data
+volumes:
+  atlas-data:

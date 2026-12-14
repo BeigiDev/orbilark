@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Private native process control for Linux. A service manager may run npm start instead.
+set -euo pipefail
+umask 077
+cd "$(dirname "$(dirname "$(readlink -f "$0")")")"
+mkdir -p data
+exec 9>data/service.lock
+flock -x 9
+running(){
+  [[ -s data/service.pid ]] || return 1
+  read -r pid <data/service.pid
+  [[ "$pid" =~ ^[0-9]+$ && -r "/proc/$pid/cmdline" ]] || return 1
+  [[ "$(readlink "/proc/$pid/cwd")" == "$PWD" ]] || return 1
+  grep -Fzxq server/index.ts "/proc/$pid/cmdline"
+}
+case "${1:-status}" in
+  start)
+    if ! running; then
+      [[ -s dist/index.html ]] || { echo 'Run npm run build first'; exit 1; }
+      setsid node --use-env-proxy --env-file-if-exists=.env server/index.ts </dev/null >data/service.log 2>&1 9>&- &
+      echo "$!" >data/service.pid
+      sleep 1
+    fi
+    ;;
+  stop)
+    if running; then
+      kill -TERM "$pid"
+      for _ in {1..100}; do running || exit 0; sleep 0.1; done
+      echo 'Still stopping'; exit 1
+    fi
+    exit 0
+    ;;
+  status) ;;
+  *) echo 'Usage: scripts/atlas start|stop|status'; exit 1;;
+esac
+running || { echo 'Stopped. Check data/service.log'; exit 1; }
+port=$(node --env-file-if-exists=.env -p 'process.env.ATLAS_PORT||3211')
+curl --noproxy '*' -fsS "http://127.0.0.1:$port/api/health"
+echo

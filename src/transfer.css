@@ -1,0 +1,20 @@
+.browser-transfer {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.browser-transfer .transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.transfer-actions .secondary {
+  flex: 1 1 130px;
+  padding: 0 10px;
+}
+.transfer-review {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+}

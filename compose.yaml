@@ -1,0 +1,67 @@
+services:
+  rove:
+    build:
+      context: .
+      args:
+        LOCAL_TRANSLATION: ${LOCAL_TRANSLATION:-false}
+        VITE_ATLAS_URL: ${VITE_ATLAS_URL:-}
+    ports:
+      - "127.0.0.1:${PORT:-3210}:3210"
+    environment:
+      AUTO_TRANSLATE: ${AUTO_TRANSLATE:-true}
+      AUTO_SYNC: ${AUTO_SYNC:-true}
+      TAILSCALE_IP: ${TAILSCALE_IP:-}
+      SOURCES: ${SOURCES:-}
+      CHAT_BASE_URL: ${CHAT_BASE_URL:-}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      CHAT_API_KEY: ${CHAT_API_KEY:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+    volumes:
+      - rove-data:/app/data
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3210/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  atlas:
+    profiles: [full]
+    build:
+      context: ./rag
+      args:
+        VITE_JOBS_URL: ${VITE_JOBS_URL:-}
+    depends_on:
+      rove:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${ATLAS_PORT:-3211}:3211"
+    environment:
+      ROVE_DB: /dashboard/rove.sqlite
+      TAILSCALE_IP: ${TAILSCALE_IP:-}
+      ATLAS_HOSTNAME: ${ATLAS_HOSTNAME:-}
+      ATLAS_SEMANTIC: ${ATLAS_SEMANTIC:-true}
+      CHAT_BASE_URL: ${CHAT_BASE_URL:-}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      CHAT_API_KEY: ${CHAT_API_KEY:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+    volumes:
+      - atlas-data:/app/data
+      - rove-data:/dashboard:ro
+  workspace:
+    profiles: [tools]
+    build:
+      context: ./scripts
+      dockerfile: workspace.Dockerfile
+    network_mode: none
+    volumes:
+      - rove-data:/workspace/data
+      - atlas-data:/workspace/rag/data
+      - ./backups:/backups
+volumes:
+  atlas-data:
+  rove-data:

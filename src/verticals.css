@@ -1,0 +1,265 @@
+/* Each catalog has its own search, tracker and accent. Keep the header and
+   native dialogs in the same color context as the active workspace. */
+#root:has(main.freelance) {
+  --primary: #086b6c;
+  --tint: #e2f5ef;
+  --sky: url('/daybreak.webp');
+}
+#root:has(main.freelance) :is(.primary, .assistant):hover:not(:disabled) {
+  background: #0b575d;
+}
+#root:has(main.freelance) :is(.chip.on, .steps button[aria-pressed='true']) {
+  background: var(--tint);
+  border-color: #b9e6d9;
+  color: #095f5d;
+}
+#root:has(main.freelance) .text:hover {
+  color: #075050;
+}
+.catalogs {
+  display: flex;
+  align-items: center;
+  background: var(--fog);
+  padding: 4px;
+  gap: 2px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  margin-right: auto;
+}
+.catalogs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 620;
+  padding: 7px 13px;
+  border-radius: 9px;
+}
+.catalogs button:hover {
+  color: var(--ink);
+}
+.catalogs button[aria-pressed='true'] {
+  box-shadow: 0 1px 5px #22173316;
+  background: white;
+  color: var(--primary);
+}
+.header nav {
+  margin-right: auto;
+}
+.freelance .hero {
+  background-color: #102337;
+}
+.channel {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  text-align: left;
+  color: #4f485f;
+  margin: 3px 0;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-weight: 510;
+}
+.channel small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.channel[aria-pressed='true'],
+.channel:hover {
+  background: var(--tint);
+  color: var(--primary);
+}
+.channel[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #aadbd5;
+  font-weight: 680;
+}
+.project {
+  gap: 13px;
+}
+.project-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #534d61;
+  margin-left: 66px;
+}
+.grid .project-preview {
+  margin-left: 0;
+  -webkit-line-clamp: 3;
+}
+.badge.contact {
+  background: #e2f5ef;
+  color: #075d5c;
+  font-weight: 660;
+}
+.project .mode.Remote {
+  background: #e9f1ff;
+  color: #285293;
+}
+@media (max-width: 1180px) {
+  .project-preview {
+    margin-left: 0;
+  }
+  .header {
+    gap: 12px;
+  }
+  .header nav {
+    gap: 18px;
+  }
+  .catalogs button {
+    padding: 7px 10px;
+  }
+  .header nav button svg {
+    display: none;
+  }
+}
+@media (min-width: 791px) and (max-width: 970px) {
+  .brand {
+    font-size: 22px;
+    gap: 4px;
+  }
+  .catalogs button svg,
+  .actions .icon {
+    display: none;
+  }
+  .header nav {
+    gap: 10px;
+  }
+  .header nav button,
+  .catalogs button,
+  .assistant {
+    font-size: 13px;
+  }
+  .assistant {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 790px) {
+  .header nav button svg {
+    display: block;
+  }
+  .catalogs {
+    margin: 0 auto;
+  }
+}
+@media (max-width: 610px) {
+  .header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .catalogs {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .catalogs button {
+    flex: 1;
+    padding: 6px 10px;
+  }
+  .freelance .hero::before {
+    background-image:
+      linear-gradient(90deg, #102337 0%, #102337a6 48%, #10233700 76%),
+      linear-gradient(0deg, #102337 0%, #10233700 24%), var(--sky);
+  }
+  :root {
+    scroll-padding-top: 128px;
+  }
+  .channel {
+    min-height: 42px;
+  }
+  .project-preview {
+    font-size: 13px;
+  }
+}
+
+.filter-help {
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.brief-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+  min-height: 26px;
+}
+/* Keep the language control above the card's full-area details link. */
+button.brief-language {
+  position: relative;
+  color: var(--primary);
+  font-weight: 650;
+  border-radius: 4px;
+}
+button.brief-language:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.project-detail .brief-language {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+.project .job-link,
+.project-detail h2,
+.project-preview,
+.project-detail .role-prose {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.project .job-link:dir(rtl),
+.project-detail h2:dir(rtl) {
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+.project .badge {
+  overflow-wrap: anywhere;
+}
+.project-coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: center;
+  gap: 18px 32px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+  margin: 20px 0;
+}
+.project-coverage h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.project-coverage svg {
+  color: var(--primary);
+}
+.project-coverage p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.project-coverage progress {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  height: 6px;
+  accent-color: var(--primary);
+}
+@media (max-width: 610px) {
+  .brief-language {
+    min-height: 32px;
+  }
+}

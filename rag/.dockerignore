@@ -1,0 +1,9 @@
+.git
+.env*
+.venv
+data
+dist
+output
+node_modules
+*.sqlite*
+**/__pycache__

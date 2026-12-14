@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Standalone, PIN-protected Linux launcher. Keep PID files and logs out of the checkout.
+set -euo pipefail
+umask 077
+root=$(dirname "$(dirname "$(readlink -f "$0")")")
+cd "$root"
+state=${XDG_STATE_HOME:-"$HOME/.local/state"}/rove
+mkdir -p "$state"
+exec 9>"$state/lock"
+flock -x 9
+origin=http://127.0.0.1:3210
+tunnel_log=$state/tunnel.log
+
+fail() { echo "$*" >&2; exit 1; }
+alive() {
+    local service=$1 pid arg
+    [[ -s "$state/$service.pid" ]] || return 1
+    read -r pid < "$state/$service.pid" || return 1
+    [[ "$pid" =~ ^[0-9]+$ && -r "/proc/$pid/cmdline" ]] || return 1
+    [[ "$(readlink "/proc/$pid/cwd")" == "$root" ]] || return 1
+    if [[ "$service" == tunnel ]]; then arg=$origin; else arg=server/index.ts; fi
+    grep -Fzxq -- "$arg" "/proc/$pid/cmdline"
+}
+stop_process() {
+    local service=$1
+    if alive "$service"; then
+        kill -TERM "$(cat "$state/$service.pid")"
+        for ((i=0;i<50;i++)); do
+            alive "$service" || return 0
+            sleep .2
+        done
+        fail "Still stopping $service."
+    fi
+}
+address() {
+    grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' "$tunnel_log" | head -n 1
+}
+check_local() {
+    curl --noproxy '*' -sf --max-time 3 -o /dev/null -H "Host: ${url#https://}" "$origin/api/health"
+}
+case "${1:-status}" in
+    status)
+        alive tunnel || fail 'Tunnel stopped.'
+        url=$(address)
+        alive app && check_local || fail 'Tunnel started, dashboard not ready. Run start.'
+        echo "$url"
+        ;;
+    stop)
+        stop_process tunnel
+        stop_process app
+        ;;
+    start)
+        [[ -s dist/index.html && -d node_modules ]] || fail 'Run npm ci and npm run build first.'
+        if ! alive tunnel; then
+            [[ -s "$state/allowed-email" ]] || fail 'Set up the private allowed-email file first.'
+            email=$(cat "$state/allowed-email")
+            [[ "$email" =~ ^[a-zA-Z0-9_.%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]] || fail 'Configure one email address.'
+            cloudflared tunnel --help | grep -F -- '--allowed-mail' >/dev/null || fail 'Install cloudflared with protected Quick Tunnel support.'
+            if alive app; then stop_process app; fi
+            if (echo >/dev/tcp/127.0.0.1/3210) 2>/dev/null; then fail 'Stop the other server on port 3210 first.'; fi
+            setsid cloudflared tunnel --no-autoupdate --protocol http2 --url "$origin" --allowed-mail "$email" </dev/null >"$tunnel_log" 2>&1 9>&- &
+            echo "$!" > "$state/tunnel.pid"
+        fi
+        for ((i=0;i<45;i++)); do
+            if grep -Fq 'Registered tunnel connection' "$tunnel_log" && url=$(address); then break; fi
+            sleep 1
+            alive tunnel || fail "Tunnel exited. Check $tunnel_log."
+        done
+        [[ -n "${url:-}" ]] || fail "Tunnel still starting. Check $tunnel_log."
+        if ! alive app; then
+            HOST=127.0.0.1 PORT=3210 ALLOWED_HOST="${url#https://}" setsid node --use-env-proxy --env-file-if-exists=.env server/index.ts </dev/null >"$state/dashboard.log" 2>&1 9>&- &
+            echo "$!" > "$state/app.pid"
+        fi
+        for ((i=0;i<30;i++)); do
+            if alive app && check_local; then echo "$url"; exit 0; fi
+            sleep 0.5
+        done
+        fail "Dashboard unavailable. Check $state/dashboard.log."
+        ;;
+    *) fail 'Usage: rove-public start|status|stop' ;;
+esac

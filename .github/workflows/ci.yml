@@ -1,0 +1,34 @@
+name: Verify Orbilark
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:core
+      - run: npm run sources -- --check
+      - run: npm test
+      - run: npm run build
+  container:
+    runs-on: ubuntu-latest
+    env:
+      AUTO_SYNC: "false"
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up --build --wait --wait-timeout 120
+      - run: curl --fail http://127.0.0.1:3210/api/health
+      - run: docker compose exec -T rove npm run backup
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down
