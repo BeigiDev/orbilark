@@ -62,11 +62,12 @@
   border-block-start: 1px solid var(--line);
 }
 .reply-text blockquote {
-  border-inline-start: 3px solid #c6b7f4;
+  border-inline-start: 3px solid var(--primary);
   padding: 0.65em 1em;
-  background: #f7f5fc;
-  border-radius: 0 10px 10px 0;
-  color: #514564;
+  background: var(--chat-hover);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+  color: var(--body);
 }
 .reply-text code {
   font:
@@ -78,7 +79,7 @@
 .reply-text :not(pre) > code {
   padding: 0.09em 0.3em;
   border-radius: 4px;
-  background: #f0ebfb;
+  background: var(--tint);
 }
 .reply-text pre,
 .reply-text .reply-table {
@@ -107,7 +108,7 @@
 }
 .reply-text th {
   font-weight: 670;
-  background: #f4f1fb;
+  background: var(--chat-hover);
 }
 .reply-text td {
   border-block-start: 1px solid var(--line);

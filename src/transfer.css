@@ -1,12 +1,25 @@
 .browser-transfer {
-  border-top: 1px solid var(--line);
-  margin-top: 20px;
-  padding-top: 16px;
+  background: var(--fog);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(12px, 3vw, 18px);
+  margin-bottom: 22px;
+}
+.browser-transfer > p,
+.browser-transfer .transfer-review p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 8px 0 14px;
+}
+.browser-transfer > p[role='status'] {
+  color: var(--ink);
+  margin: 12px 0 0;
 }
 .browser-transfer .transfer-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 8px 12px;
 }
 .transfer-actions .secondary {
   flex: 1 1 130px;
@@ -14,7 +27,11 @@
 }
 .transfer-review {
   background: var(--tint);
+  color: var(--ink);
   border-radius: 12px;
   padding: 12px;
   font-size: 14px;
+}
+.transfer-review .transfer-actions button {
+  min-height: 40px;
 }

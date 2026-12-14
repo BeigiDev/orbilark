@@ -2,6 +2,22 @@
 
 Start with the [installation guide](../README.md#start-the-dashboard). Run commands in the repository root. Orbilark is a single-user application without authentication. Keep the web server and database private. Anyone who can reach the dashboard can read and modify tracker data.
 
+## Publish the presentation site
+
+The [presentation page](../about/index.html) at `/about/` runs independently of the workspace API. Open it from the dashboard menu to present the product without displaying real records. The workspace remains accessible on the same host, so keep its existing access controls.
+
+To publish a separate website, run these commands from a checkout with Node.js 24.12 or newer.
+
+```sh
+npm ci
+npm run build:site
+python3 -m http.server 4180 --bind 127.0.0.1 --directory dist/about
+```
+
+Open [the preview](http://127.0.0.1:4180/). Python is only needed for this preview command. Upload **only the contents of `dist/about/`** to an HTTPS static host. Preserve subdirectories and serve `index.html` as the directory index. Asset URLs are relative, so a subpath works too. Keep the site on a separate origin from your workspace and leave both APIs inaccessible to public visitors.
+
+The [site build](../vite.site.ts) bundles the demo, local fonts, licenses and selected artwork. It skips deployment environment files. For a smoke test, filter Freelance by “travel”, bookmark the result and open Saved. Refresh to confirm the sample resets and your theme survives. In the network panel check that the demo requests no `/api/` resources. `npm run build` regenerates both the dashboard and this subdirectory. A regular dashboard build can contain installation-specific links and should stay on your trusted network.
+
 ## Upgrading an existing installation
 
 Orbilark keeps the original `rove.sqlite` filename, Compose service and volume names, `rove-` browser keys, `scripts/rove-public` launcher and Atlas `ROVE_DB` setting. These identifiers preserve existing records, including imported job references in Atlas. Keep the same data directory or Compose project and the same browser origin. Run the [backup procedure](#back-up-and-move-a-workspace) for the dashboard and [back up Atlas](../rag/README.md#verification-and-recovery) before upgrading. Stop both apps and sync workers before replacing source files. The scheduled job worker loads code from disk and can apply a migration before the web process restarts.

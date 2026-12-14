@@ -1,3 +1,5 @@
+import { Appearance } from './Appearance'
+import { SiteMenu, SiteFooter } from './SiteLinks'
 import { BrowserTransfer } from './BrowserTransfer'
 import { previewKey, evaluate, type Preview } from '../shared/filters'
 import '@fontsource-variable/dm-sans'
@@ -27,7 +29,7 @@ import {
   ArrowUp,
   Search as Lens,
   Globe2,
-  CircleHelp,
+  Menu,
 } from 'lucide-react'
 import {
   emptySearch,
@@ -70,7 +72,7 @@ function selectedCatalog(): Vertical {
   return verticals.find((v) => location.hash === '#' + v) ?? 'jobs'
 }
 const tabs = { Discover: Compass, Saved: Bookmark, Applications: BriefcaseBusiness, Sources: Database }
-type Panel = 'presets' | 'mobile' | 'help' | 'detail' | undefined
+type Panel = 'menu' | 'presets' | 'mobile' | 'help' | 'detail' | undefined
 function App() {
   const [view, setView] = useState<View>('Discover')
   const [criteria, setCriteria] = useState<Search>(() => catalogs[selectedCatalog()].initial)
@@ -187,6 +189,25 @@ function App() {
     if (discovering) searches.current[vertical] = value
     setCriteria(value)
   }
+  useEffect(() => {
+    function helpShortcut(e: KeyboardEvent) {
+      if (
+        e.key !== '?' ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.isComposing ||
+        document.querySelector('dialog[open]') ||
+        (e.target instanceof HTMLElement &&
+          (e.target.isContentEditable || e.target.matches('input,textarea,select')))
+      )
+        return
+      e.preventDefault()
+      setPanel('help')
+    }
+    window.addEventListener('keydown', helpShortcut)
+    return () => window.removeEventListener('keydown', helpShortcut)
+  }, [])
   function close() {
     setPanel(undefined)
     setJob(undefined)
@@ -273,6 +294,11 @@ function App() {
       notify('Could not start sync. Please retry.')
     }
   }
+  const links = {
+    help: () => setPanel('help'),
+    sources: () => show('Sources'),
+    presets: () => setPanel('presets'),
+  }
   const filters = (
     <Filters
       key={vertical}
@@ -307,6 +333,16 @@ function App() {
         : 'No matching ' + noun + 's'
   return (
     <>
+      <a
+        className="skip"
+        href="#content"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('content')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
       <header className="topline">
         <div className="wrap header">
           <button className="brand" onClick={() => show('Discover', catalogs[vertical].initial)}>
@@ -349,22 +385,24 @@ function App() {
             })}
           </nav>
           <div className="actions">
-            <button
-              className="icon"
-              title="Search tips"
-              aria-label="Search tips"
-              onClick={() => setPanel('help')}
-            >
-              <CircleHelp size={21} />
-            </button>
-            <button className="assistant" onClick={() => showChat()}>
+            <Appearance />
+            <button className="assistant" aria-label="Ask Orbilark" onClick={() => showChat()}>
               <Sparkles size={17} />
-              Ask Orbilark
+              <span>Ask Orbilark</span>
+            </button>
+            <button
+              className="icon site-toggle"
+              title="Menu"
+              aria-label="Menu"
+              aria-haspopup="dialog"
+              onClick={() => setPanel('menu')}
+            >
+              <Menu size={21} />
             </button>
           </div>
         </div>
       </header>
-      <main className={'wrap ' + vertical}>
+      <main id="content" tabIndex={-1} className={'wrap ' + vertical}>
         {view === 'Sources' && !status && (
           <div role="status" className="skeleton">
             Loading sources…
@@ -443,6 +481,19 @@ function App() {
               )}
               {!blank && (
                 <Finder key={vertical + view} filters={criteria} update={update} status={status} />
+              )}
+              {discovering && (
+                <div className="suggestions" role="group" aria-label="Suggested searches">
+                  <span>Try</span>
+                  {(freelance
+                    ? ['Illustration', 'WordPress', 'Translation', 'Video editing']
+                    : ['Data analyst', 'Python', 'Product design', 'Machine learning']
+                  ).map((q) => (
+                    <button key={q} onClick={() => update({ q, sort: 'Relevance' })}>
+                      {q}
+                    </button>
+                  ))}
+                </div>
               )}
             </section>
             {view === 'Applications' && !blank && (
@@ -631,6 +682,12 @@ function App() {
           </>
         )}
       </main>
+      <SiteFooter
+        {...links}
+        home={() => show('Discover', catalogs.jobs.initial)}
+        freelance={() => show('Discover', catalogs.freelance.initial)}
+      />
+      {panel === 'menu' && <SiteMenu {...links} close={close} />}
       {notice && (
         <div role="status" className="toast">
           {notice}

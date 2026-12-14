@@ -48,6 +48,8 @@ For a quick check, add a text document containing “The interview panel meets o
 
 ## Settings and privacy
 
+Choose **Appearance** in the top bar to switch between **Light**, **Dark** and **System**. System follows device changes by default. Atlas remembers the choice in this browser and updates other Atlas tabs at the same address. A dashboard on a different port has its own preference. If browser storage is blocked, the choice applies to the current page. To verify, select Dark, reload, then select System and change the device theme.
+
 Copy [.env.example](.env.example) to a private `.env` and restart. Inject keys from a service manager or shell. Keep them out of source control, frontend variables, files shared with others and screenshots.
 
 | Setting | Behavior |

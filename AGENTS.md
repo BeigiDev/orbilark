@@ -12,6 +12,8 @@ See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [migrat
 
 For the [standalone Atlas app](rag/README.md), run setup, tests and builds from `rag/`. Keep its dependencies, local configuration and database independent. Test its optional Orbilark connector against synthetic data and update the Atlas guide with behavior changes.
 
+The [standalone presentation site](about/) uses fictional data only. Keep it independent of the workspace API and deployment settings. Follow the [static publishing steps](docs/operations.md#publish-the-presentation-site) and [theme checks](docs/marks.md#appearance-and-presentation) when changing it or the appearance controls.
+
 ## Code map and conventions
 
 | Entry point | Responsibility |

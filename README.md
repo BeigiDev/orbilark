@@ -9,7 +9,7 @@
   [![Atlas checks](https://github.com/BeigiDev/orbilark/actions/workflows/atlas.yml/badge.svg)](https://github.com/BeigiDev/orbilark/actions/workflows/atlas.yml)
   [![Recovery checks](https://github.com/BeigiDev/orbilark/actions/workflows/portable.yml/badge.svg)](https://github.com/BeigiDev/orbilark/actions/workflows/portable.yml)
 
-  [Quick start](#start-the-dashboard) · [Publisher directory](docs/sources.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+  [Quick start](#start-the-dashboard) · [Website demo](#present-or-publish-orbilark) · [Publisher directory](docs/sources.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 </div>
 
 Orbilark is a self-hosted search engine for international jobs and freelance projects. It collects public openings from employer boards, job sites and communities, groups duplicate postings, and lets you search, save and track opportunities in one place.
@@ -18,7 +18,13 @@ Orbilark is a self-hosted search engine for international jobs and freelance pro
 
 ![Orbilark showing sample jobs, remote filters, budgets and source links](docs/dashboard.webp)
 
-_Example workspace with fictional listings._
+_Example workspace with fictional listings. [View dark mode](docs/dashboard-dark.webp)._
+
+## Present or publish Orbilark
+
+Open **Menu → About Orbilark** or [the presentation page](http://127.0.0.1:3210/about/) for a tour, a searchable demo, and answers about eligibility, privacy and setup. The demo uses fictional jobs and projects. Its bookmarks clear on reload. For a public website, publish the [standalone static build](docs/operations.md#publish-the-presentation-site) on a separate host. The full workspace contains personal records and has no built-in sign-in.
+
+The **Appearance** button in the header switches between Light, Dark and System. System follows device preferences by default. Each browser origin remembers its own choice. Press `/` to focus the dashboard search or `?` for help.
 
 ## Start the dashboard
 

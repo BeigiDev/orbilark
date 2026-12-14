@@ -2,6 +2,7 @@
    native dialogs in the same color context as the active workspace. */
 #root:has(main.freelance) {
   --primary: #086b6c;
+  --solid: #086b6c;
   --tint: #e2f5ef;
   --sky: url('/daybreak.webp');
 }
@@ -10,11 +11,11 @@
 }
 #root:has(main.freelance) :is(.chip.on, .steps button[aria-pressed='true']) {
   background: var(--tint);
-  border-color: #b9e6d9;
-  color: #095f5d;
+  border-color: color-mix(in srgb, var(--primary) 32%, var(--surface));
+  color: var(--primary);
 }
 #root:has(main.freelance) .text:hover {
-  color: #075050;
+  color: var(--primary);
 }
 .catalogs {
   display: flex;
@@ -42,7 +43,7 @@
 }
 .catalogs button[aria-pressed='true'] {
   box-shadow: 0 1px 5px #22173316;
-  background: white;
+  background: var(--raised);
   color: var(--primary);
 }
 .header nav {
@@ -58,7 +59,7 @@
   gap: 10px;
   font-size: 14px;
   text-align: left;
-  color: #4f485f;
+  color: var(--body);
   margin: 3px 0;
   padding: 9px 10px;
   border-radius: 9px;
@@ -74,7 +75,7 @@
   color: var(--primary);
 }
 .channel[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 1px #aadbd5;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, var(--surface));
   font-weight: 680;
 }
 .project {
@@ -87,7 +88,7 @@
   overflow: hidden;
   font-size: 14px;
   line-height: 1.55;
-  color: #534d61;
+  color: var(--body);
   margin-left: 66px;
 }
 .grid .project-preview {
@@ -125,8 +126,7 @@
     font-size: 22px;
     gap: 4px;
   }
-  .catalogs button svg,
-  .actions .icon {
+  .catalogs button svg {
     display: none;
   }
   .header nav {
@@ -262,4 +262,17 @@ button.brief-language:hover {
   .brief-language {
     min-height: 32px;
   }
+}
+:root[data-theme='dark'] #root:has(main.freelance) {
+  --primary: #78dece;
+  --solid: #0b7774;
+  --tint: #183d40;
+}
+:root[data-theme='dark'] .badge.contact {
+  background: #143c38;
+  color: #8ce4cf;
+}
+:root[data-theme='dark'] .project .mode.Remote {
+  background: #233659;
+  color: #aecfff;
 }

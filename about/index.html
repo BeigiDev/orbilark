@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7fb" />
+    <script src="/theme.js"></script>
+    <title>Orbilark — International jobs and freelance projects</title>
+    <meta
+      name="description"
+      content="Find remote work, explore freelance projects across borders and track applications in a workspace you host. Try Orbilark with sample listings."
+    />
+    <meta property="og:title" content="Orbilark — Find work beyond borders" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Search international jobs and freelance projects in one place. Try the interactive demo."
+    />
+    <link rel="icon" type="image/svg+xml" href="/orbilark.svg" />
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="shell mast">
+        <a class="brand" href="#top"
+          ><img src="/orbilark.svg" width="42" height="42" alt="" />Orbilark</a
+        >
+        <nav aria-label="Main">
+          <a href="#demo">Explore</a><a href="#guide">How it works</a><a href="#faq">FAQ</a>
+        </nav>
+        <div id="appearance"></div>
+        <a class="button" href="#start">Get Orbilark</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="banner">
+        <div class="shell">
+          <h1>Find work<br />beyond borders<span>.</span></h1>
+          <p>
+            Discover international jobs and freelance projects. Check where you can work and track every
+            application in one place.
+          </p>
+          <div class="hero-links">
+            <a class="button" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+            <a href="#guide">How it works</a>
+          </div>
+        </div>
+      </section>
+      <section class="shell demo" id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Explore the listings</h2>
+        <p>Try a search or bookmark a role. These sample listings are fictional.</p>
+        <div id="catalog"><noscript>Enable JavaScript to try the sample search.</noscript></div>
+      </section>
+      <section class="guide" id="guide">
+        <div class="shell">
+          <div class="chapter">
+            <div class="panorama" role="img" aria-label="A lighthouse above the sea at dawn"></div>
+            <div>
+              <h2>From the first search to the final offer.</h2>
+              <dl>
+                <dt>Search across borders</dt>
+                <dd>
+                  Orbilark brings together employer boards, job sites and communities. Filter by
+                  specialty, pay and location. A remote role may still require residency in a particular
+                  country.
+                </dd>
+                <dt>Find the right way to apply</dt>
+                <dd>
+                  Read the original post, compare a translated project brief and check whether you can
+                  contact a client directly or need a platform account.
+                </dd>
+                <dt>Keep your place</dt>
+                <dd>
+                  Save a search, add notes and track applications separately from freelance pitches. Ask
+                  Orbilark to compare roles and follow citations to the original listings.
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="shell answers" id="faq">
+        <div>
+          <h2>Common questions</h2>
+          <p>
+            More details in the <a href="https://github.com/BeigiDev/orbilark#readme">project guide</a>.
+          </p>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>Where do the listings come from?</summary>
+            <p>
+              Your installation regularly checks public sources and groups duplicate listings. Check the
+              original post before applying. The
+              <a href="https://github.com/BeigiDev/orbilark/blob/main/docs/sources.md"
+                >publisher directory</a
+              >
+              distinguishes automatic imports from sites you can browse manually.
+            </p>
+          </details>
+          <details>
+            <summary>Can I find work from any country?</summary>
+            <p>
+              Choose Worldwide to narrow your search to listings that indicate broad eligibility. Confirm
+              residency, time zones, work permits and payment restrictions with the employer or client.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an AI account?</summary>
+            <p>
+              Fetching, parsing, search and tracking run locally without an AI account. You can enable a
+              chat service separately. Atlas, the optional companion app, also searches your documents.
+            </p>
+          </details>
+          <details id="privacy">
+            <summary>Where does my data go?</summary>
+            <p>
+              This demo filters sample data in your browser. Bookmarks clear on reload. Your appearance
+              setting stays in this browser when storage is available.
+            </p>
+            <p>
+              With a full installation, listings, notes and application records live on your host. Anyone
+              with access to the workspace can see them. Restrict access to trusted users. Optional
+              hosted chat can send your questions and listing excerpts to your chosen service.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="start" class="shell start">
+        <div>
+          <h2>Make it your workspace.</h2>
+          <p>Run Orbilark on your computer or server with Docker or Node.js.</p>
+        </div>
+        <a class="button" href="https://github.com/BeigiDev/orbilark#start-the-dashboard"
+          >Get started <span aria-hidden="true">↗</span></a
+        >
+      </section>
+    </main>
+    <footer class="shell">
+      <a href="#top" class="brand"><img src="/orbilark.svg" width="32" height="32" alt="" />Orbilark</a>
+      <nav aria-label="Resources">
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/BeigiDev/orbilark">GitHub</a>
+        <a href="https://github.com/BeigiDev/orbilark/issues">Feedback</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+    <script type="module" src="./demo.tsx"></script>
+  </body>
+</html>

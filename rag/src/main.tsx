@@ -39,6 +39,7 @@ import type { Chat, ChatSummary, DocumentInfo, Ask, Citation, Status, Scope } fr
 import { api, asText, copy, date, Dialog, external, fmt, problem } from './common'
 import { Answer, SourceList, type Inspect } from './Evidence'
 import { Library, Options, scopeValue } from './Library'
+import { Appearance } from './Appearance'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/manrope'
 import '@fontsource/noto-sans-sc/400.css'
@@ -118,10 +119,11 @@ function Atlas() {
       if (matchMedia('(pointer: fine)').matches) input.current?.focus()
     }, 1)
   }
+  const navButton = useRef<HTMLButtonElement>(null)
+  const closeNav = useRef<HTMLButtonElement>(null)
   function showPanel() {
-    if (!history && isSmall())
-      setTimeout(() => document.querySelector<HTMLButtonElement>('.brand button')?.focus(), 0)
     showHistory(!history)
+    requestAnimationFrame(() => (history ? navButton : closeNav).current?.focus())
   }
   async function refresh() {
     const token = ++refreshID.current
@@ -157,7 +159,15 @@ function Atlas() {
     const mq = matchMedia('(max-width: 760px)')
     mq.addEventListener('change', resize)
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !document.querySelector('dialog[open]') && isSmall()) showHistory(false)
+      if (
+        e.key === 'Escape' &&
+        !document.querySelector('dialog[open]') &&
+        isSmall() &&
+        closeNav.current
+      ) {
+        showHistory(false)
+        requestAnimationFrame(() => navButton.current?.focus())
+      }
     }
     window.addEventListener('keydown', key)
     return () => {
@@ -351,7 +361,13 @@ function Atlas() {
             <div className="brand">
               <img src="/orbilark.svg" alt="" />
               Orbilark <span>Atlas</span>
-              <button className="icon" aria-label="Hide sidebar" onClick={showPanel}>
+              <button
+                className="icon"
+                aria-label="Hide sidebar"
+                title="Hide sidebar"
+                ref={closeNav}
+                onClick={showPanel}
+              >
                 <PanelLeft />
               </button>
             </div>
@@ -433,12 +449,20 @@ function Atlas() {
       <main inert={history && small}>
         <header className="top">
           {!history && (
-            <button className="icon" aria-label="Show sidebar" onClick={showPanel}>
+            <button
+              className="icon"
+              aria-label="Show sidebar"
+              title="Show sidebar"
+              ref={navButton}
+              onClick={showPanel}
+            >
               <PanelLeft />
             </button>
           )}
           {!history && !chat && <img src="/orbilark.svg" alt="" />}
-          <strong dir="auto">{chat?.title || (history ? 'New chat' : 'Orbilark Atlas')}</strong>
+          <strong className="chat-title" dir="auto" title={chat?.title}>
+            {chat?.title || (history ? 'New chat' : 'Orbilark Atlas')}
+          </strong>
           <button
             className="model"
             aria-label={answerMode}
@@ -450,6 +474,7 @@ function Atlas() {
             <span className="model-label">{answerMode}</span>
             <ChevronDown />
           </button>
+          <Appearance />
           {chat && (
             <button
               className="icon"
@@ -460,8 +485,14 @@ function Atlas() {
               <Ellipsis />
             </button>
           )}
-          {!history && (
-            <button className="icon" aria-label="New chat" onClick={() => move()} disabled={busy}>
+          {!history && (!welcome || !!draft) && (
+            <button
+              className="icon"
+              aria-label="New chat"
+              title="New chat"
+              onClick={() => move()}
+              disabled={busy}
+            >
               <Plus />
             </button>
           )}

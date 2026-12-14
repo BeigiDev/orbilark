@@ -14,6 +14,14 @@ Freelance pairs the [daybreak panorama](../public/daybreak.webp) with a teal acc
 
 Use explicit text for eligibility, stage and salary. Keep focus rings visible, honor reduced motion and avoid relying on color to indicate status. When replacing the two master assets in `public/`, copy both to [the Atlas public directory](../rag/public/) before building. Compare the copies with `git diff --no-index public/orbilark.svg rag/public/orbilark.svg` and `git diff --no-index public/dusk.webp rag/public/dusk.webp` in a combined checkout. The daybreak image belongs to the dashboard only.
 
+## Appearance and presentation
+
+Use the [palette](../src/palette.css) for workspace and presentation surfaces. Dark mode separates the canvas, panels and raised controls with `#12121d`, `#1c1c2b` and `#262638`. Use `--primary` for text and `--solid` for filled buttons with white labels. Freelance keeps a teal accent in both modes.
+
+The [startup script](../public/theme.js) resolves Light, Dark or System before the first paint. The [appearance picker](../src/Appearance.tsx) changes modes. A browser stores `orbilark.theme` per origin and shares changes across its tabs. Blocked storage leaves a session choice usable on the current page. The dashboard and Atlas usually run on different ports and can have different choices. The dashboard browser export excludes appearance.
+
+Atlas ships its own copies of `public/theme.js`, `src/Appearance.tsx` and `src/appearance.css`. Mirror changes into `rag/` and run [theme tests](../tests/theme.test.ts) with `npm test`. Check light and dark at phone and desktop widths, including chat, sources, tracker, filters and details. Confirm Escape returns focus to the picker, and change OS appearance while System is active. Verify [the static demo](operations.md#publish-the-presentation-site) separately using only fictional listings.
+
 ## Employer marks
 
 The [local mark set](../src/brandMarks.ts) identifies employers alongside their names. SVG paths use a 24 × 24 view box and a single fill color. No image requests are needed. Match names against the [employer list](../server/employers.ts) and check the rendered shapes when updating paths.
